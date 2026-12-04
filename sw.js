@@ -1,5 +1,5 @@
 // Bills: guarda a tela do app para abrir sem internet. Os dados ficam no Firebase.
-const CACHE='bills-v2';
+const CACHE='bills-v3';
 const SHELL=['./','index.html','manifest.webmanifest','lib/firebase-app.js','lib/firebase-auth.js','lib/firebase-firestore.js','icons/icon-192.png','icons/icon-512.png','icons/apple-touch-icon.png'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE).then(c=>c.addAll(SHELL)).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
